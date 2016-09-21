@@ -4,3 +4,7 @@ From a client point of view, the RTS should be considered an extension of REST s
 * Endpoint requests and responses are transformed in a Message based processing scheme. After passing the network endpoint the created message enters a processing Pipeline, where it can be intercepted by any custom user code. At this point a message can be forwarded to the next interceptor, delivered to the service or rejected, e.g by some Access Control component.
 * The message deliver process goes thru a decision process based on some message fields, should it be deliver to a request or reply service handler, or is it a notification/publication only? Publications are delivered to a MessageBus component. Services are installed with the Pipeline API.
 * There is some symmetry in architecture on the client side. This means the client also has the Pipeline and MessageBus components. It's possible to install the same services on the client Pipeline and invert the request/response flux from server to client. However the network connection is always made in client-server direction, avoiding network issues.
+
+The architecture design reflecting these concerns:
+
+![RTS Architecture](https://raw.githubusercontent.com/wiki/shumy/remote-entity/images/rts_architecture.png)
