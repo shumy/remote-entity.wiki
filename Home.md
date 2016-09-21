@@ -23,5 +23,5 @@ Accept-Language: en-US,en;q=0.8\r\n
 \r\n
 ```
 
-However there is a lack of standardization for Push services, the brother of REST services!
+WebSockets seems to be a nice match for the Push technology, however there are no standardization's for Push services on top of this. RTS strives to be for Websockets what REST is for HTTP.
 
