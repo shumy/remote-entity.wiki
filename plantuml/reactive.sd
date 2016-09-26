@@ -1,0 +1,13 @@
+@startuml
+Client -> Server: snd
+activate Server
+
+Server -> Client: rpl (obs, err)
+
+Server --> Client: pub (ok)
+
+Server --> Client: pub (ok)
+
+Server -> Client: pub (cpl, err)
+deactivate Server
+@enduml

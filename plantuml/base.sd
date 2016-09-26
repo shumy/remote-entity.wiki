@@ -1,0 +1,7 @@
+@startuml
+Client -> Server: snd
+activate Server
+
+Server --> Client: rpl (ok, err)
+deactivate Server
+@enduml
