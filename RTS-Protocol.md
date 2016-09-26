@@ -11,4 +11,9 @@ RTS endpoints are build on top o WebSockets and JSON formatted messages.
 
 ##Network models
 (basic sync/async)
+
+![Basic Request/Response](https://github.com/shumy/remote-entity/wiki/images/base.sd.png)
+
 (reactive)
+
+![Reactive Request/Response](https://github.com/shumy/remote-entity/wiki/images/reactive.sd.png)
