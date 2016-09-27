@@ -15,8 +15,12 @@ Here we refer to client and server endpoints that are build on top of network cl
 
 (basic sync/async)
 
-![Basic Request/Response](https://github.com/shumy/remote-entity/wiki/images/base.sd.png)
+[[images/base.sd.png]]
+
+(publications)
+
+[[images/publish.sd.png]]
 
 (reactive)
 
-![Reactive Request/Response](https://github.com/shumy/remote-entity/wiki/images/reactive.sd.png)
+[[images/reactive.sd.png]]
