@@ -17,4 +17,4 @@ Here we refer to clients and endpoints that are build on top of network clients 
 | ------ | ------ | ------ | ------ |
 | [[images/base.sd.png]] | [[images/publish.sd.png]] | [[images/reactive.sd.png]] | [[images/reactive_bpc.sd.png]] |
 
-As stated before, the basic model is the one used in REST services. JSON-RPC is extended to the publish model with notifications. RTS extends this with the concept of [Reactive Streams](http://www.reactive-streams.org/).
+As stated before, the basic model is the one used in REST services. JSON-RPC is enlarged to the publish model, with notifications. RTS extends this with the concept of [Reactive Streams](http://www.reactive-streams.org/).
