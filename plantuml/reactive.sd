@@ -2,12 +2,12 @@
 Client -> Endpoint: snd
 activate Endpoint
 
-Endpoint -> Client: rpl (obs, err)
+Client <- Endpoint: rpl (obs, err)
 
-Endpoint --> Client: pub (ok)
+Client <-- Endpoint: pub (ok)
 
-Endpoint --> Client: pub (ok)
+Client <-- Endpoint: pub (ok)
 
-Endpoint -> Client: pub (cpl, err)
+Client <- Endpoint: pub (cpl, err)
 deactivate Endpoint
 @enduml

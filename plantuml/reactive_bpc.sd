@@ -1,0 +1,15 @@
+@startuml
+Client -> Endpoint: snd
+activate Endpoint
+
+Client <- Endpoint: rpl (obs, err)
+
+Client --> Endpoint: pub <next x1 values>
+Client <-- Endpoint: pub (ok) <of x1 values>
+
+Client --> Endpoint: pub <next x2 values>
+Client <-- Endpoint: pub (ok) <of x2 values>
+
+Client <- Endpoint: pub (cpl, err)
+deactivate Endpoint
+@enduml

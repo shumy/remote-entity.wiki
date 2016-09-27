@@ -2,6 +2,6 @@
 Client -> Endpoint: snd
 activate Endpoint
 
-Endpoint -> Client: rpl (ok, err)
+Client <- Endpoint: rpl (ok, err)
 deactivate Endpoint
 @enduml

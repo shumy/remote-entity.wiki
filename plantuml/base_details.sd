@@ -1,0 +1,17 @@
+@startuml
+Client -> "Client Promise": create
+activate "Client Promise"
+
+"Client Promise" -> Endpoint: snd
+activate Endpoint
+
+Endpoint -> "Client Promise": rpl (obs, err)
+deactivate Endpoint
+
+Client <- "Client Promise": resolve/reject
+deactivate "Client Promise"
+
+box "Service" #LightBlue
+    participant Endpoint
+end box
+@enduml
