@@ -1,6 +1,4 @@
 @startuml
-Client -> Endpoint: <connect>
-Endpoint -> PipeResource: <create>
 activate PipeResource
 
 Client -> Promise: <create>
@@ -37,14 +35,10 @@ deactivate Promise
   deactivate PipeContext
   deactivate "S-Observable"
 
-"Client" <-- "C-Observable": <complete/error>
+"Client" <- "C-Observable": <complete/error>
 deactivate "C-Observable"
 
-...other Promise requests...
-
-Client -> Endpoint: <disconnect>
-Endpoint -> PipeResource: <destroy>
-deactivate PipeResource
+...other requests...
 
 box "Client" #LightBlue
     participant Client
