@@ -1,4 +1,4 @@
-#RTS Protocol
+#RTS Endpoint Models
 RTS endpoints are build on top o WebSockets and JSON formatted messages. The use of [JSON-RPC](http://json-rpc.org/wiki/specification) was initial proposed for these messages, unfortunately JSON-RPC is also really bound to basic Request/Response model. The model we want to extend, needs at least a way to send provisional responses, and a correct way to identify these messages.
 
 * **id** message identification. Unique field when combined with clt.
