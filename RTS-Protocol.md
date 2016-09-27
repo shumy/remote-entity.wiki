@@ -11,8 +11,8 @@ RTS endpoints are build on top o WebSockets and JSON formatted messages. The use
 * **res** response value when bound to a response context.
 
 ##Endpoint models
-Here we refer to client and endpoints that are build on top of network clients and servers (if based in TCP connections). These distinction is needed because RTS endpoint services are not necessarily in the network server. Services can be installed in network clients and servers, however the connection is still from client to server, avoiding network and firewall issues. Existing models are represented as sequence diagrams.
+Here we refer to client and endpoints that are build on top of network clients and servers (if based in TCP connections). These distinction is needed because RTS endpoint services are not necessarily in the network server. Services can be installed in network clients and servers, however the connection is still from client to server, avoiding network and firewall issues. Existing models are represented in the simplified sequence diagrams.
 
-| basic  | publish | reactive |
-| ------ | ------ | ------ |
-| [[images/base.sd.png]] | [[images/publish.sd.png]] | [[images/reactive.sd.png]] |
+| basic  | publish | reactive | reactive + backpressure control |
+| ------ | ------ | ------ | ------ |
+| [[images/base.sd.png]] | [[images/publish.sd.png]] | [[images/reactive.sd.png]] | [[images/reactive_bpc.sd.png]] |
