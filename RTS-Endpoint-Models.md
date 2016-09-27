@@ -31,3 +31,5 @@ Looking at the architecture overview we have identified some Pipeline components
 When the message is delivered to the **Service**, it's translated to a method invocation, as is also the method return translated to a reply message. The basic model flow is easily identified in the above diagram, no other explanation is needed here.
 
 [[images/reactive_details.sd.png]]
+
+In the reactive diagram, two new components are presented, C-Observable and S-Observable, but actually can be considered the Stub (C)lient-Observable and Skeleton (S)ervice-Observable sides of the same component. In the [Typescript](https://www.typescriptlang.org/) client module (rts-ts-client), the C-Observable is in truth a [ReactiveX Observable](http://reactivex.io/)
