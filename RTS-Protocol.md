@@ -10,7 +10,9 @@ RTS endpoints are build on top o WebSockets and JSON formatted messages. The use
 * **args** array of arguments of the invoked method.
 * **res** response value when bound to a response context.
 
-##Network models
+##Endpoint protocols
+Here we refer to client and server endpoints that are build on top of network clients and servers (if based in TCP connections). These distinction is needed because RTS services (installed in server endpoints) are not necessarily in the network server. Services can be installed in network clients and servers, however the connection is still from client to server, avoiding network and firewall issues.
+
 (basic sync/async)
 
 ![Basic Request/Response](https://github.com/shumy/remote-entity/wiki/images/base.sd.png)
