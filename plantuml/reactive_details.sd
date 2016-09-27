@@ -1,0 +1,62 @@
+@startuml
+Client -> Endpoint: <connect>
+Endpoint -> PipeResource: <create>
+activate PipeResource
+
+Client -> Promise: <create>
+activate Promise
+
+  Promise -> Endpoint: (1) snd
+  Endpoint -> PipeResource: <process>
+
+    PipeResource -> PipeContext: <create>
+    activate PipeContext
+
+      PipeContext -> Service: <deliver>
+      Service -> "S-Observable": <create>
+      activate "S-Observable"
+      ...
+  Service --> Promise: (2) rpl (obs, err)
+
+Client <- Promise: <resolve/reject>
+deactivate Promise
+
+  Client -> "C-Observable": <create>
+  activate "C-Observable"
+
+  "C-Observable" <-- "S-Observable": (3) pub (ok)
+  note over PipeContext
+    (pub) messages goes through PipeContext and PipeResource
+    as in any other message, but the flow is simplified here
+  end note
+
+  "Client" <-- "C-Observable": <next>
+  ...other stream messages...
+
+  "C-Observable" <-- "S-Observable": (4) pub (cpl, err)
+  deactivate PipeContext
+  deactivate "S-Observable"
+
+"Client" <-- "C-Observable": <complete/error>
+deactivate "C-Observable"
+
+...other Promise requests...
+
+Client -> Endpoint: <disconnect>
+Endpoint -> PipeResource: <destroy>
+deactivate PipeResource
+
+box "Client" #LightBlue
+    participant Client
+    participant Promise
+    participant "C-Observable"
+end box
+
+box "Service" #LightBlue
+    participant Endpoint
+    participant PipeResource
+    participant PipeContext
+    participant Service
+    participant "S-Observable"
+end box
+@enduml

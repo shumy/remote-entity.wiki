@@ -1,17 +1,44 @@
 @startuml
-Client -> "Client Promise": create
-activate "Client Promise"
+Client -> Endpoint: <connect>
+Endpoint -> PipeResource: <create>
+activate PipeResource
 
-"Client Promise" -> Endpoint: snd
-activate Endpoint
+Client -> Promise: <create>
+activate Promise
 
-Endpoint -> "Client Promise": rpl (obs, err)
-deactivate Endpoint
+  Promise -> Endpoint: (1) snd
+  Endpoint -> PipeResource: <process>
 
-Client <- "Client Promise": resolve/reject
-deactivate "Client Promise"
+    PipeResource -> PipeContext: <create>
+    activate PipeContext
+
+      PipeContext -> Service: <deliver>
+      Service -> PipeContext: <reply>
+
+    PipeContext -> PipeResource: <send>
+    deactivate PipeContext
+
+  PipeResource -> Endpoint: <send>
+  Endpoint -> Promise: (2) rpl (ok, err)
+
+Client <- Promise: <resolve/reject>
+deactivate Promise
+
+...other requests...
+
+Client -> Endpoint: <disconnect>
+Endpoint -> PipeResource: <destroy>
+deactivate PipeResource
+
+box "Client" #LightBlue
+    participant Client
+    participant Promise
+end box
 
 box "Service" #LightBlue
     participant Endpoint
+    participant PipeResource
+    participant PipeContext
+    participant Service
 end box
 @enduml
