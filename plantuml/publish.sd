@@ -1,0 +1,3 @@
+@startuml
+Client -> Endpoint: pub
+@enduml

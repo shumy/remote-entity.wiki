@@ -1,7 +1,7 @@
 @startuml
-Client -> Server: snd
-activate Server
+Client -> Endpoint: snd
+activate Endpoint
 
-Server --> Client: rpl (ok, err)
-deactivate Server
+Endpoint -> Client: rpl (ok, err)
+deactivate Endpoint
 @enduml
