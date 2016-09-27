@@ -10,13 +10,9 @@ RTS endpoints are build on top o WebSockets and JSON formatted messages. The use
 * **args** array of arguments of the invoked method.
 * **res** response value when bound to a response context.
 
-##Endpoint protocols
-Here we refer to client and server endpoints that are build on top of network clients and servers (if based in TCP connections). These distinction is needed because RTS services (installed in server endpoints) are not necessarily in the network server. Services can be installed in network clients and servers, however the connection is still from client to server, avoiding network and firewall issues.
+##Endpoint models
+Here we refer to client and endpoints that are build on top of network clients and servers (if based in TCP connections). These distinction is needed because RTS endpoint services are not necessarily in the network server. Services can be installed in network clients and servers, however the connection is still from client to server, avoiding network and firewall issues. Existing models are represented as sequence diagrams.
 
-(basic sync/async)
-
-![Basic Request/Response](https://github.com/shumy/remote-entity/wiki/images/base.sd.png)
-
-(reactive)
-
-![Reactive Request/Response](https://github.com/shumy/remote-entity/wiki/images/reactive.sd.png)
+| basic  | publish | reactive |
+| ------ | ------ | ------ |
+| [[images/base.sd.png]] | [[images/publish.sd.png]] | [[images/reactive.sd.png]] |
